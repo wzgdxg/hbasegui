@@ -3,12 +3,19 @@ package main
 import (
 	"log"
 
+	"hbasegui/internal/db"
+
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"github.com/wailsapp/wails/v3/pkg/fluidui"
 	"github.com/wailsapp/wails/v3/pkg/fluidui/window"
 )
 
 func main() {
+	database, err := db.Open()
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	nav := fluidui.NewNav("overview")
 	search := fluidui.NewProperty("")
 
@@ -62,6 +69,9 @@ func main() {
 	app := application.New(application.Options{
 		Name: "hbasegui",
 		Mac:  application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+		OnShutdown: func() {
+			_ = database.Close()
+		},
 	})
 	app.Window.NewFluidUIWindow(application.FluidUIWindowOptions{
 		Title: "hbasegui", Width: 1000, Height: 640, MinWidth: 640, MinHeight: 400,

@@ -1,5 +1,25 @@
+# 构建产物
 /bin/
+
+# Wails / FluidUI 开发期生成物
 /.wails/
-/*.png
 /trace.jsonl
+
+# 截图(wails3 shot 等)
+/*.png
+
+# 本地数据库文件(如果误生成到仓库目录)
+*.db
+*.db-wal
+*.db-shm
+
+# Go 测试产物
+*.test
+*.out
+
+# IDE(GoLand);.vscode 和 .zed 是本仓库共享的编辑器配置,继续跟踪
+.idea/
+
+# 系统文件
 .DS_Store
+Thumbs.db
